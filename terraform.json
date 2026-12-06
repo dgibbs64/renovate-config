@@ -1,0 +1,23 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Repos in the repo-sync Terraform group",
+  "extends": ["github>dgibbs64/renovate-config:base"],
+  "packageRules": [
+    {
+      "description": "Synced from repo-sync and updated there",
+      "matchFileNames": [
+        ".devcontainer/devcontainer.json",
+        ".github/workflows/action-prettier.yml",
+        ".github/workflows/action-super-linter.yml",
+        ".github/workflows/action-terraform-docs.yml",
+        ".github/workflows/action-update-copyright-years-in-license-file.yml"
+      ],
+      "enabled": false
+    },
+    {
+      "description": "Provider and module updates can change real infrastructure (Terraform Cloud may apply on merge), so they need review",
+      "matchManagers": ["terraform"],
+      "automerge": false
+    }
+  ]
+}
