@@ -29,6 +29,12 @@
       "description": "Image updates change what runs on servers, so they need review",
       "matchDatasources": ["docker"],
       "automerge": false
+    },
+    {
+      "description": "Major image updates (often database migrations) wait in the Dependency Dashboard until approved",
+      "matchDatasources": ["docker"],
+      "matchUpdateTypes": ["major"],
+      "dependencyDashboardApproval": true
     }
   ]
 }
