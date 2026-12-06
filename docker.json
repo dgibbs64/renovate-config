@@ -1,0 +1,32 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Repos in the repo-sync Docker group",
+  "extends": ["github>dgibbs64/renovate-config:base"],
+  "packageRules": [
+    {
+      "description": "Synced from repo-sync and updated there",
+      "matchFileNames": [
+        ".devcontainer/devcontainer.json",
+        ".github/workflows/action-dockerhub-description.yml",
+        ".github/workflows/action-prettier.yml",
+        ".github/workflows/action-super-linter.yml",
+        ".github/workflows/action-update-copyright-years-in-license-file.yml"
+      ],
+      "enabled": false
+    },
+    {
+      "description": "GameServerManagers images: tags are chosen per game on purpose",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": [
+        "ghcr.io/gameservermanagers/**",
+        "gameservermanagers/**"
+      ],
+      "enabled": false
+    },
+    {
+      "description": "Changes to the publish workflow rebuild and publish images, so they need review",
+      "matchFileNames": [".github/workflows/action-docker-publish.yml"],
+      "automerge": false
+    }
+  ]
+}
