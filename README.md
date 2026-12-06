@@ -1,0 +1,19 @@
+# renovate-config
+
+Shared [Renovate](https://docs.renovatebot.com/) presets for dgibbs64 repositories.
+
+| Preset                                 | Use                                                                                                                          |
+| -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| `github>dgibbs64/renovate-config:base` | Shared settings: recommended config, non-major updates grouped into one weekly PR                                            |
+| `github>dgibbs64/renovate-config:bash` | Repos that receive shared workflow templates: extends `base` and skips the template files, which are updated at their source |
+
+Add a `renovate.json` to a repository:
+
+```json
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["github>dgibbs64/renovate-config:bash"]
+}
+```
+
+Presets live in a public repository so that public repositories can use them.
