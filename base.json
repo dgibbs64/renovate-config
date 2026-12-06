@@ -6,5 +6,19 @@
   "labels": ["dependencies"],
   "devcontainer": {
     "managerFilePatterns": ["/(^|/)\\.devcontainer/devcontainer\\.json$/"]
-  }
+  },
+  "packageRules": [
+    {
+      "description": "Merge minor, patch, pin and digest updates once checks pass",
+      "matchUpdateTypes": ["minor", "patch", "pin", "digest"],
+      "automerge": true
+    },
+    {
+      "description": "Merge GitHub Actions majors once checks pass and the release is 7 days old",
+      "matchManagers": ["github-actions"],
+      "matchUpdateTypes": ["major"],
+      "minimumReleaseAge": "7 days",
+      "automerge": true
+    }
+  ]
 }
