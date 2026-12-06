@@ -4,6 +4,7 @@
   "extends": ["config:recommended", "group:allNonMajor", "schedule:weekly"],
   "timezone": "Europe/London",
   "labels": ["dependencies"],
+  "dependencyDashboard": { "enabled": false },
   "devcontainer": {
     "managerFilePatterns": ["/(^|/)\\.devcontainer/devcontainer\\.json$/"]
   },

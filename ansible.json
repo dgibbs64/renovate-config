@@ -2,6 +2,7 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "description": "Repos in the repo-sync Ansible group",
   "extends": ["github>dgibbs64/renovate-config:base"],
+  "dependencyDashboard": { "enabled": true },
   "packageRules": [
     {
       "description": "Synced from repo-sync and updated there",
